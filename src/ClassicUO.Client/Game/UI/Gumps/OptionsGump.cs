@@ -69,7 +69,11 @@ namespace ClassicUO.Game.UI.Gumps
 
         // GameWindowSize
         private InputField _gameWindowWidth;
+        
+        // GridLoot
         private Combobox _gridLoot;
+        private ClickableColorBox _gridLootMinorMagicColorPickerBox,  _gridLootLesserMagicColorPickerBox, _gridLootGreaterMagicColorPickerBox, _gridLootMajorMagicColorPickerBox,_gridLootLesserArtifactColorPickerBox, _gridLootGreaterArtifactColorPickerBox, _gridLootMajorArtifactColorPickerBox, _gridLootLegendaryArtifactColorPickerBox;
+
         private Checkbox _hideScreenshotStoredInMessage;
         private Checkbox _highlightObjects, /*_smoothMovements,*/
                          _enablePathfind,
@@ -319,8 +323,21 @@ namespace ClassicUO.Game.UI.Gumps
                     140,
                     25,
                     ButtonAction.SwitchPage,
-                    ResGumps.Experimental
+                    ResGumps.GridLoot
                 ) { ButtonParameter = 12 }
+            );
+
+            Add
+            (
+                new NiceButton
+                (
+                    10,
+                    10 + 30 * i++,
+                    140,
+                    25,
+                    ButtonAction.SwitchPage,
+                    ResGumps.Experimental
+                ) { ButtonParameter = 13 }
             );
 
             Add
@@ -413,6 +430,7 @@ namespace ClassicUO.Game.UI.Gumps
             BuildCounters();
             BuildInfoBar();
             BuildContainers();
+            BuildGridLoot();
             BuildExperimental();
 
             ChangePage(1);
@@ -1045,21 +1063,6 @@ namespace ClassicUO.Game.UI.Gumps
 
             section3.AddRight(_healtbarType);
             section3.PopIndent();
-            section3.Add(AddLabel(null, ResGumps.GridLoot, startX, startY));
-
-            section3.AddRight
-            (
-                _gridLoot = AddCombobox
-                (
-                    null,
-                    new[] { ResGumps.GridLoot_None, ResGumps.GridLoot_GridOnly, ResGumps.GridLoot_Both },
-                    _currentProfile.GridLootType,
-                    startX,
-                    startY,
-                    120
-                ),
-                2
-            );
 
             section3.Add
             (
@@ -2379,6 +2382,7 @@ namespace ClassicUO.Game.UI.Gumps
             Add(rightArea, PAGE);
         }
 
+        #region build speech
         private void BuildSpeech()
         {
             const int PAGE = 7;
@@ -2645,7 +2649,7 @@ namespace ClassicUO.Game.UI.Gumps
 
             Add(rightArea, PAGE);
         }
-
+        #endregion
         private void BuildCombat()
         {
             const int PAGE = 8;
@@ -3066,7 +3070,7 @@ namespace ClassicUO.Game.UI.Gumps
 
         private void BuildExperimental()
         {
-            const int PAGE = 12;
+            const int PAGE = 13;
 
             ScrollArea rightArea = new ScrollArea
             (
@@ -3452,6 +3456,88 @@ namespace ClassicUO.Game.UI.Gumps
             Add(rightArea, PAGE);
         }
 
+        #region Build Grid Loot
+        private void BuildGridLoot() {
+            const int PAGE = 12;
+
+            ScrollArea rightArea = new ScrollArea
+            (
+                190,
+                20,
+                WIDTH - 210,
+                420,
+                true
+            );
+
+            int startX = 5;
+            int startY = 5;
+
+            Label gridLootLabel = AddLabel(rightArea, ResGumps.GridLoot, startX, startY);
+            startX += gridLootLabel.Width + 5;
+            _gridLoot = AddCombobox
+            (
+                rightArea,
+                new[] { ResGumps.GridLoot_None, ResGumps.GridLoot_GridOnly, ResGumps.GridLoot_Both },
+                _currentProfile.GridLootType,
+                startX,
+                startY,
+                120
+            );
+
+            startX = 5;
+            startY += _gridLoot.Height;
+            // DataBox here just so we can get the section line break
+            DataBox box = new DataBox(startX, startY, rightArea.Width - 15, 1);
+            box.WantUpdateSize = true;
+            rightArea.Add(box);
+
+            SettingsSection sectionGL = AddSettingsSection(box, "Item Power - Border Highlighting");
+            sectionGL.Y = startY;
+          
+            // #region Item power border highlighting (copied layout approach from speech options)
+            // row 1
+            startY += 50;
+            // minor magic item color picker
+            _gridLootMinorMagicColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootMinorMagicColorHue, ResGumps.GridLoot_MinorMagicColor);
+
+
+            // lesser artifact item color picker
+            startX = 255;
+            _gridLootLesserArtifactColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootLesserArtifactColorHue, ResGumps.GridLoot_LesserArtifactColor);
+            
+            // row 2
+            startX = 5;
+            startY += _gridLootLesserArtifactColorPickerBox.Height;
+            // lesser magic item color picker
+            _gridLootLesserMagicColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootLesserMagicColorHue, ResGumps.GridLoot_LesserMagicColor);
+            
+            // major artifact item color picker
+            startX = 255;
+            _gridLootGreaterArtifactColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootGreaterArtifactColorHue, ResGumps.GridLoot_GreaterArtifactColor);
+            
+            // row 3
+            startX = 5;
+            startY += _gridLootGreaterArtifactColorPickerBox.Height;
+            // greater magic item color picker
+            _gridLootGreaterMagicColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootGreaterMagicColorHue, ResGumps.GridLoot_GreaterMagicColor);
+
+            // major artifact item color picker
+            startX = 255;
+            _gridLootMajorArtifactColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootMajorArtifactColorHue, ResGumps.GridLoot_MajorArtifactColor);
+         
+            //row 4
+            startX = 5;
+            startY += _gridLootMajorArtifactColorPickerBox.Height;
+            // major magic item color picker
+            _gridLootMajorMagicColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootMajorMagicColorHue, ResGumps.GridLoot_MajorMagicColor);
+
+            // legendary artifact item color picker
+            startX = 255;
+            _gridLootLegendaryArtifactColorPickerBox = AddColorBox(rightArea, startX, startY, _currentProfile.GridLootLegendaryArtifactColorHue, ResGumps.GridLoot_LegendaryArtifactColor);
+            
+            Add(rightArea, PAGE);
+        }
+        #endregion
 
         public override void OnButtonClick(int buttonID)
         {
@@ -3497,7 +3583,7 @@ namespace ClassicUO.Game.UI.Gumps
                     break;
             }
         }
-
+        #region set defaults
         private void SetDefault()
         {
             switch (ActivePage)
@@ -3540,7 +3626,16 @@ namespace ClassicUO.Game.UI.Gumps
                     _useStandardSkillsGump.IsChecked = true;
                     _showCorpseNameIncoming.IsChecked = true;
                     _showMobileNameIncoming.IsChecked = true;
+                    // grid loot defaults
                     _gridLoot.SelectedIndex = 0;
+                    _gridLootMinorMagicColorPickerBox.Hue = 0x3D2;
+                    _gridLootLesserMagicColorPickerBox.Hue = 0x3D2;
+                    _gridLootGreaterMagicColorPickerBox.Hue = 0x3D2;
+                    _gridLootMajorMagicColorPickerBox.Hue = 0x3D2;
+                    _gridLootLesserArtifactColorPickerBox.Hue = 0x3D2;
+                    _gridLootGreaterArtifactColorPickerBox.Hue = 0x3D2;
+                    _gridLootMajorArtifactColorPickerBox.Hue = 0x3D2;
+                    _gridLootLegendaryArtifactColorPickerBox.Hue = 0x3D2;
                     _sallosEasyGrab.IsChecked = false;
                     _partyInviteGump.IsChecked = false;
                     _showHouseContent.IsChecked = false;
@@ -3728,6 +3823,7 @@ namespace ClassicUO.Game.UI.Gumps
             }
         }
 
+        #endregion
         private void Apply()
         {
             WorldViewportGump vp = UIManager.GetGump<WorldViewportGump>();
@@ -3831,7 +3927,17 @@ namespace ClassicUO.Game.UI.Gumps
 
             _currentProfile.ShowNewMobileNameIncoming = _showMobileNameIncoming.IsChecked;
             _currentProfile.ShowNewCorpseNameIncoming = _showCorpseNameIncoming.IsChecked;
+            // set grid loot data on current profile
             _currentProfile.GridLootType = _gridLoot.SelectedIndex;
+            _currentProfile.GridLootMinorMagicColorHue = _gridLootMinorMagicColorPickerBox.Hue;
+            _currentProfile.GridLootLesserMagicColorHue = _gridLootLesserMagicColorPickerBox.Hue;
+            _currentProfile.GridLootGreaterMagicColorHue = _gridLootGreaterMagicColorPickerBox.Hue;
+            _currentProfile.GridLootMajorMagicColorHue = _gridLootMajorMagicColorPickerBox.Hue;
+            _currentProfile.GridLootLesserArtifactColorHue = _gridLootLesserArtifactColorPickerBox.Hue;
+            _currentProfile.GridLootGreaterArtifactColorHue = _gridLootGreaterArtifactColorPickerBox.Hue;
+            _currentProfile.GridLootMajorArtifactColorHue = _gridLootMajorArtifactColorPickerBox.Hue;
+            _currentProfile.GridLootLegendaryArtifactColorHue = _gridLootLegendaryArtifactColorPickerBox.Hue;
+
             _currentProfile.SallosEasyGrab = _sallosEasyGrab.IsChecked;
             _currentProfile.PartyInviteGump = _partyInviteGump.IsChecked;
             _currentProfile.UseObjectsFading = _objectsFading.IsChecked;

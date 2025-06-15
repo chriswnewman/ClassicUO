@@ -375,6 +375,30 @@
   <data name="GridLoot" xml:space="preserve">
     <value>Grid loot</value>
   </data>
+  <data name="GridLoot_MinorMagicColor" xml:space="preserve">
+    <value>Minor Magic Item Color</value>
+  </data>
+  <data name="GridLoot_LesserMagicColor" xml:space="preserve">
+    <value>Lesser Magic Item Color</value>
+  </data>
+  <data name="GridLoot_GreaterMagicColor" xml:space="preserve">
+    <value>Greater Magic Item Color</value>
+  </data>
+  <data name="GridLoot_MajorMagicColor" xml:space="preserve">
+    <value>Major Magic Item Color</value>
+  </data>
+  <data name="GridLoot_LesserArtifactColor" xml:space="preserve">
+    <value>Lesser Artifact Color</value>
+  </data>
+  <data name="GridLoot_GreaterArtifactColor" xml:space="preserve">
+    <value>Greater Artifact Color</value>
+  </data>
+  <data name="GridLoot_MajorArtifactColor" xml:space="preserve">
+    <value>Major Artifact Color</value>
+  </data>
+  <data name="GridLoot_LegendaryArtifactColor" xml:space="preserve">
+    <value>Legendary Artifact Color</value>
+  </data>
   <data name="HPFields" xml:space="preserve">
     <value>Fields: </value>
   </data>

@@ -1698,6 +1698,80 @@ namespace ClassicUO.Resources {
                 return ResourceManager.GetString("GridLoot", resourceCulture);
             }
         }
+
+        // definitions for grid loot color pickers
+        /// <summary>
+        ///   Looks up a localized string similar to Minor Magic Item color.
+        /// </summary>
+        public static string GridLoot_MinorMagicColor {
+            get {
+                return ResourceManager.GetString("GridLoot_MinorMagicColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lesser Magic Item color.
+        /// </summary>
+        public static string GridLoot_LesserMagicColor {
+            get {
+                return ResourceManager.GetString("GridLoot_LesserMagicColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lesser Magic Item color.
+        /// </summary>
+        public static string GridLoot_GreaterMagicColor {
+            get {
+                return ResourceManager.GetString("GridLoot_GreaterMagicColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Major Magic Item color.
+        /// </summary>
+        public static string GridLoot_MajorMagicColor {
+            get {
+                return ResourceManager.GetString("GridLoot_MajorMagicColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lesser Artifact color.
+        /// </summary>
+        public static string GridLoot_LesserArtifactColor {
+            get {
+                return ResourceManager.GetString("GridLoot_LesserArtifactColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lesser Artifact color.
+        /// </summary>
+        public static string GridLoot_GreaterArtifactColor {
+            get {
+                return ResourceManager.GetString("GridLoot_GreaterArtifactColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Major Artifact Item color.
+        /// </summary>
+        public static string GridLoot_MajorArtifactColor {
+            get {
+                return ResourceManager.GetString("GridLoot_MajorArtifactColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Legendary Artifact Item color.
+        /// </summary>
+        public static string GridLoot_LegendaryArtifactColor {
+            get {
+                return ResourceManager.GetString("GridLoot_LegendaryArtifactColor", resourceCulture);
+            }
+        }
+
         
         /// <summary>
         ///   Looks up a localized string similar to Both.
