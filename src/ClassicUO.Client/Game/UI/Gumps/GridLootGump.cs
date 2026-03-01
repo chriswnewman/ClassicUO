@@ -415,7 +415,7 @@ namespace ClassicUO.Game.UI.Gumps
         private class GridLootItem : Control
         {
             private readonly GridLootGump _gump;
-        private readonly HitBox _hit;
+            private readonly HitBox _hit;
 
             public GridLootItem(GridLootGump gump, uint serial, int size)
             {
@@ -544,33 +544,42 @@ namespace ClassicUO.Game.UI.Gumps
                     );
                 }
 
-                hueVector = ShaderHueTranslator.GetHueVector(0);
+                Vector3 frameHueVector = ShaderHueTranslator.GetHueVector(0);
                 // Dynamic item border color based on item power (artifact)          
-                if (SerialHelper.IsValid(LocalSerial) && _gump.World.OPL.TryGetNameAndData(LocalSerial, out string name, out string data)) {
-                    if(data.EndsWith("Minor Magic Item")) {
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMinorMagicColorHue);
-                    } 
-                    else if (data.EndsWith("Lesser Magic Item")) {    
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLesserMagicColorHue);
+                if (SerialHelper.IsValid(LocalSerial) && _gump.World.OPL.TryGetNameAndData(LocalSerial, out string name, out string data))
+                {
+                    if (data.EndsWith("Minor Magic Item"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMinorMagicColorHue);
                     }
-                    else if (data.EndsWith("Greater Magic Item")) {    
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootGreaterMagicColorHue);
+                    else if (data.EndsWith("Lesser Magic Item"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLesserMagicColorHue);
                     }
-                    else if (data.EndsWith("Major Magic Item")) {   
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMajorMagicColorHue);
+                    else if (data.EndsWith("Greater Magic Item"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootGreaterMagicColorHue);
                     }
-                    else if(data.EndsWith("Lesser Artifact")) {
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLesserArtifactColorHue);
-                    } 
-                    else if (data.EndsWith("Greater Artifact")) {
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootGreaterArtifactColorHue);
-                    } 
-                    else if (data.EndsWith("Major Artifact")) {
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMajorArtifactColorHue);
-                    } 
-                    else if (data.EndsWith("Legendary Artifact")) {
-                        hueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLegendaryArtifactColorHue);
-                    } 
+                    else if (data.EndsWith("Major Magic Item"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMajorMagicColorHue);
+                    }
+                    else if (data.EndsWith("Lesser Artifact"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLesserArtifactColorHue);
+                    }
+                    else if (data.EndsWith("Greater Artifact"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootGreaterArtifactColorHue);
+                    }
+                    else if (data.EndsWith("Major Artifact"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootMajorArtifactColorHue);
+                    }
+                    else if (data.EndsWith("Legendary Artifact"))
+                    {
+                        frameHueVector = ShaderHueTranslator.GetHueVector(ProfileManager.CurrentProfile.GridLootLegendaryArtifactColorHue);
+                    }
                 }
                 renderLists.AddGumpNoAtlas(
                     batcher =>
@@ -581,7 +590,7 @@ namespace ClassicUO.Game.UI.Gumps
                             y + 15,
                             Width,
                             Height - 15,
-                            hueVector,
+                            frameHueVector,
                             layerDepth
                         );
                         return true;
@@ -589,22 +598,22 @@ namespace ClassicUO.Game.UI.Gumps
                 );
                 if (_hit.MouseIsOver)
                 {
-                    // hueVector.Z = 0.7f;
+
                     hueVector = ShaderHueTranslator.GetHueVector(0);
-                    hueVector.Z = 0.3f;
                     renderLists.AddGumpNoAtlas(
                         batcher =>
                         {
+                            hueVector.Z = 0.3f;
                             batcher.Draw(
                                 SolidColorTextureCache.GetTexture(Color.Yellow),
                                 new Rectangle(x + 1, y + 15, Width - 1, Height - 15),
                                 hueVector,
                                 layerDepth
                             );
+                            hueVector.Z = 1;
                             return true;
                         }
                     );
-                    hueVector.Z = 0.1f;
                 }
 
                 return true;

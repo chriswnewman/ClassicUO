@@ -253,14 +253,14 @@ namespace ClassicUO.Configuration
         public uint GrabBagSerial { get; set; }
 
         public int GridLootType { get; set; } // 0 = none, 1 = only grid, 2 = both
-        public ushort GridLootMinorMagicColorHue { get; set; } = 0x3D2;
-        public ushort GridLootLesserMagicColorHue { get; set; } = 0x3D2;
-        public ushort GridLootGreaterMagicColorHue { get; set; } = 0x3D2;
-        public ushort GridLootMajorMagicColorHue { get; set; } = 0x3D2;
-        public ushort GridLootLesserArtifactColorHue { get; set; } = 0x3D2;
-        public ushort GridLootGreaterArtifactColorHue { get; set; } = 0x3D2;
-        public ushort GridLootMajorArtifactColorHue { get; set; } = 0x3D2;
-        public ushort GridLootLegendaryArtifactColorHue { get; set; } = 0x3D2;
+        public ushort GridLootMinorMagicColorHue { get; set; } = 0x44;
+        public ushort GridLootLesserMagicColorHue { get; set; } = 0x3;
+        public ushort GridLootGreaterMagicColorHue { get; set; } = 0x3;
+        public ushort GridLootMajorMagicColorHue { get; set; } = 0x3;
+        public ushort GridLootLesserArtifactColorHue { get; set; } = 0xD;
+        public ushort GridLootGreaterArtifactColorHue { get; set; } = 0xD;
+        public ushort GridLootMajorArtifactColorHue { get; set; } = 0xD;
+        public ushort GridLootLegendaryArtifactColorHue { get; set; } = 0x2B;
 
         public bool ReduceFPSWhenInactive { get; set; } = true;
 
